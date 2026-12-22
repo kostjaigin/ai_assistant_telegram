@@ -67,6 +67,39 @@ folder, in one terminal window.
    - key: `gcloud secrets versions access latest --secret=api-key --project=$PROJECT | pbcopy`
 7. Set the tool `send_telegram` to **Always allow**: scheduled tasks can't wait for an approval, and it can only write to me.
 
+## Budget: 1 euro a month
+
+At 50% and 100% of 1 euro, Google emails me. At 100%, the workflow in `budget-stop.yaml` also closes
+the service to the public: Google then refuses every request, and Claude can't send messages. Costs
+reach the budget some hours late, so the bill can end slightly above 1 euro.
+
+Set up, with `$PROJECT` from above:
+
+```commandline
+STOP=budget-stop@$PROJECT.iam.gserviceaccount.com
+gcloud services enable workflows.googleapis.com workflowexecutions.googleapis.com eventarc.googleapis.com billingbudgets.googleapis.com --project=$PROJECT
+gcloud pubsub topics create budget --project=$PROJECT
+gcloud iam service-accounts create budget-stop --project=$PROJECT
+gcloud iam roles create budgetStop --permissions=run.services.setIamPolicy --project=$PROJECT
+gcloud projects add-iam-policy-binding $PROJECT --member=serviceAccount:$STOP --role=projects/$PROJECT/roles/budgetStop
+gcloud projects add-iam-policy-binding $PROJECT --member=serviceAccount:$STOP --role=roles/workflows.invoker
+gcloud workflows deploy budget-stop --source=budget-stop.yaml --location=europe-west3 --service-account=$STOP --project=$PROJECT
+gcloud eventarc triggers create budget-stop --location=europe-west3 --project=$PROJECT \
+  --destination-workflow=budget-stop --destination-workflow-location=europe-west3 \
+  --event-filters=type=google.cloud.pubsub.topic.v1.messagePublished \
+  --transport-topic=projects/$PROJECT/topics/budget --service-account=$STOP
+gcloud billing budgets create --billing-account=<account id> --billing-project=$PROJECT \
+  --display-name="assistant-bot 1 EUR" --budget-amount=1EUR --filter-projects=projects/$PROJECT \
+  --threshold-rule=percent=0.5 --threshold-rule=percent=1.0 \
+  --notifications-rule-pubsub-topic=projects/$PROJECT/topics/budget
+```
+
+It stays closed until I open it again. In the same month, raise the budget first, or it closes again:
+
+```commandline
+gcloud run services add-iam-policy-binding assistant-bot --member=allUsers --role=roles/run.invoker --project=<project id> --region=europe-west3
+```
+
 ## Release a new version
 
 ```commandline

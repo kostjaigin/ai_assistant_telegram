@@ -25,6 +25,8 @@ gcloud's default project on the owner's Mac is a different one: always pass `--p
 - "chat not found" from Telegram: the owner hasn't sent the bot `/start`, or `CHAT_ID` is wrong.
 - 401 from Google right after deploy, even with the right key: the public access setting takes a
   few minutes to spread. Retry before debugging.
+- 403 from Google on every request: the 1 euro monthly budget was reached and `budget-stop.yaml` closed
+  the service. Find out what spent it, then reopen it as in README.md, only if the owner agrees.
 - `CHAT_URL` is cut at `?` or `#`: with those, the iPhone opens the browser instead of the Claude app.
 - `uv sync` on the Intel Mac: `cryptography` has no wheel there; `[tool.uv]` in pyproject.toml pins
   an older one. Keep that section.
