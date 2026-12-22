@@ -1,0 +1,13 @@
+# Secrets and private deployment details: never commit these
+.env
+CLAUDE.local.md
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

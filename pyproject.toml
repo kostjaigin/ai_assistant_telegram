@@ -1,0 +1,16 @@
+[project]
+name = "assistant-bot"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "mcp>=2.4",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+no-build-package = ["cryptography"]  # new versions have no wheel for Intel Macs; pick one that does
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
