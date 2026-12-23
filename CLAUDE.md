@@ -28,13 +28,14 @@ gcloud's default project on the owner's Mac is a different one: always pass `--p
 - 403 from Google on every request: the 1 euro monthly budget was reached and `budget-stop.yaml` closed
   the service. Find out what spent it, then reopen it as in README.md, only if the owner agrees.
 - `CHAT_URL` is cut at `?` or `#`: with those, the iPhone opens the browser instead of the Claude app.
-- `uv sync` on the Intel Mac: `cryptography` has no wheel there; `[tool.uv]` in pyproject.toml pins
-  an older one. Keep that section.
+- The project doesn't install on the owner's Intel Mac: `cryptography` has no wheel there. Don't pin an
+  older version for it; the tests run on GitHub.
 - The connector must be a claude.ai **custom connector** (URL + API key as `Authorization: Bearer`),
   not the official Telegram plugin, which is a Claude Code channel.
 
 ## Checks
 
-1. `uv run pytest`
+1. Open a pull request for every change and wait for its tests on GitHub. Merge only if they pass;
+   if not, stop and tell the owner. Deploy only from `master` with passing tests.
 2. After a deploy: a request without the key gets 401; with the key, an MCP client lists only
    `send_telegram`, and calling it delivers a message that the owner confirms arrived.
