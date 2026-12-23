@@ -105,3 +105,9 @@ gcloud run services add-iam-policy-binding assistant-bot --member=allUsers --rol
 ```commandline
 gcloud run deploy assistant-bot --source=. --project=<project id> --region=europe-west3
 ```
+
+## Updates
+
+Once a month, Dependabot opens a pull request with the package updates; security fixes come separately.
+If its tests pass, merge it, run `git pull`, and release a new version as above: merging alone doesn't
+change the running service. Then check that the next Telegram message arrives.

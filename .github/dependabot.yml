@@ -1,0 +1,12 @@
+# Once a month, one pull request with all package updates. Security fixes come separately, right away.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7  # skip brand-new releases: compromised ones are usually found within days
+    groups:
+      packages:
+        patterns: ["*"]
