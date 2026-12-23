@@ -23,13 +23,12 @@ uv run pytest
 |-------------|---------------------------------------------------------------------------|
 | `BOT_TOKEN` | from @BotFather (secret)                                                  |
 | `API_KEY`   | Claude sends it with every request (secret)                               |
-| `CHAT_ID`   | my Telegram user id: the same number as `admin_chat_id` in annoying_tasks |
+| `CHAT_ID`   | my Telegram user id                                                      |
 | `CHAT_URL`  | address of the Claude project's main chat                                 |
 
 ## Set up
 
-Its own Google Cloud project, so it shares nothing with annoying_tasks. Run everything from this
-folder, in one terminal window.
+It gets its own Google Cloud project. Run everything from this folder, in one terminal window.
 
 1. Create the project (the id must be unique worldwide) and link billing, which Cloud Run requires:
    ```commandline
@@ -109,5 +108,7 @@ gcloud run deploy assistant-bot --source=. --project=<project id> --region=europ
 ## Updates
 
 Once a month, Dependabot opens a pull request with the package updates; security fixes come separately.
+GitHub emails me about them, and my Claude project's regular briefs look out for those emails and remind me.
+
 If its tests pass, merge it, run `git pull`, and release a new version as above: merging alone doesn't
 change the running service. Then check that the next Telegram message arrives.
