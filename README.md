@@ -13,9 +13,8 @@ Claude scheduled task ──(API key)──► assistant-bot ──► my Telegr
 
 ## Tests
 
-```commandline
-uv run pytest
-```
+GitHub runs them on every pull request and every push to `master`. Changes go through a pull request,
+and are merged and deployed only when the tests pass.
 
 ## Environment
 

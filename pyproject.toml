@@ -10,7 +10,3 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest"]
-
-[tool.uv]
-no-build-package = ["cryptography"]  # new versions have no wheel for Intel Macs; pick one that does
-required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'", "sys_platform == 'linux' and platform_machine == 'x86_64'"]
